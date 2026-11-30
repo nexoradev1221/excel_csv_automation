@@ -108,3 +108,25 @@ Day 1 PR #2 was merged as `3cb0b5a`; main was synchronized and verified before D
 Next: complete review/CI for PR #9, then implement the operator workflow in dependency order.
 Report the Nov 28 remaining scope honestly; do not claim the full application is complete without
 its UI and acceptance evidence.
+
+## December 1, 2026 — three-month schedule extension kickoff
+
+- The user extended the authorized implementation window through February 28, 2027; the amended
+  milestone cadence and acceptance gates are recorded in `plan.md`. The original 14-day dates remain
+  as historical targets, not as a claim that all deliverables were finished on time.
+- Confirmed the working tree was clean on `feat/operator-ui` at `49482b0`; its remote tracking ref
+  was aligned. Local `origin/main` is `15e10ef`, the merge commit for PR #9, so the earlier note that
+  PR #9 was pending was stale. No claim is made about the current live GitHub PR list because the
+  GitHub API was unreachable in this session.
+- Ran the complete local suite directly from the existing virtual environment: **104 passed**.
+  `uv run --frozen` could not start because the sandbox denied writes to uv's interpreter cache.
+- Tried a local Streamlit `AppTest` shell render twice; it emitted the bare-mode context warning and
+  did not return within the available command window. Stopped the hanging process. This is not a
+  passing UI check and no screenshots were captured. The `docs/screenshots/` deliverable is still
+  absent.
+- GitHub API access failed with a connection error, so no remote PR inspection, push, or CI review
+  was completed. No source-code change or commit was made in this session; the working tree remains
+  clean after this progress and plan update is committed.
+
+Next: determine why local AppTest hangs (compare against CI behavior), then add a repeatable
+operator acceptance check and complete actual UI workflow evidence before claiming AT-01.
