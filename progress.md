@@ -148,6 +148,9 @@ operator acceptance check and complete actual UI workflow evidence before claimi
 - Commit [`aab0da0`](https://github.com/nexoradev1221/excel_csv_automation/commit/aab0da0) was pushed
   to `feat/operator-ui`; updated PR #10 will rerun CI. No merge is requested while actual UI
   screenshots and a browser-driven download check are still missing.
+- After the progress entry was drafted, both Linux and Windows CI passed for PR #10 head
+  `3fddc3a` in [run 47355523583](https://github.com/nexoradev1221/excel_csv_automation/actions/runs/47355523583).
+  The PR remains a draft pending the actual screenshot and browser download evidence.
 - A local server started successfully, but the available Computer Use service exposed no browser
   surface, so it was stopped without capturing screenshots. The AppTest proves app logic and render
   state; it does not replace the plan's actual screenshot and browser acceptance evidence.
