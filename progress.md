@@ -108,3 +108,52 @@ Day 1 PR #2 was merged as `3cb0b5a`; main was synchronized and verified before D
 Next: complete review/CI for PR #9, then implement the operator workflow in dependency order.
 Report the Nov 28 remaining scope honestly; do not claim the full application is complete without
 its UI and acceptance evidence.
+
+## December 1, 2026 — three-month schedule extension kickoff
+
+- The user extended the authorized implementation window through February 28, 2027; the amended
+  milestone cadence and acceptance gates are recorded in `plan.md`. The original 14-day dates remain
+  as historical targets, not as a claim that all deliverables were finished on time.
+- Confirmed the working tree was clean on `feat/operator-ui` at `49482b0`; its remote tracking ref
+  was aligned. Local `origin/main` is `15e10ef`, the merge commit for PR #9, so the earlier note that
+  PR #9 was pending was stale. No claim is made about the current live GitHub PR list because the
+  GitHub API was unreachable in this session.
+- Ran the complete local suite directly from the existing virtual environment: **104 passed**.
+  `uv run --frozen` could not start because the sandbox denied writes to uv's interpreter cache.
+- Tried a local Streamlit `AppTest` shell render twice; it emitted the bare-mode context warning and
+  did not return within the available command window. Stopped the hanging process. This is not a
+  passing UI check and no screenshots were captured. The `docs/screenshots/` deliverable is still
+  absent.
+- GitHub API access failed with a connection error, so no remote PR inspection, push, or CI review
+  was completed. No source-code change or commit was made in this session; the working tree remains
+  clean after this progress and plan update is committed.
+
+Next: determine why local AppTest hangs (compare against CI behavior), then add a repeatable
+operator acceptance check and complete actual UI workflow evidence before claiming AT-01.
+
+## December 5, 2026 — profile switching and UI integration check
+
+- PR #10 was verified open as a draft. Its existing Linux and Windows CI checks both passed for
+  the preceding commit `fb6f5b8`.
+- Built a six-file Streamlit AppTest using the supplied profiles and independent sample dataset.
+  The first run exposed that changing a file's profile could leave stale sheet, encoding, format,
+  and column selections in widget state, disabling batch processing or producing file errors.
+- Profile changes now refresh all dependent controls from the selected profile. Source previews
+  render mixed-type cells as literal text, avoiding Arrow type-conversion errors for invalid/demo
+  values. Added an integration check for processing all six files, the expected `30 = 18 + 7 + 5`
+  reconciliation, grand total `159.53`, and both download controls.
+- Local checks passed: all 105 tests, Ruff lint, and Ruff formatting. The first whole-suite attempt
+  could not access the default system temp directory; rerunning with an isolated workspace temp
+  directory passed. The temp directory was removed afterward.
+- Commit [`aab0da0`](https://github.com/nexoradev1221/excel_csv_automation/commit/aab0da0) was pushed
+  to `feat/operator-ui`; updated PR #10 will rerun CI. No merge is requested while actual UI
+  screenshots and a browser-driven download check are still missing.
+- After the progress entry was drafted, both Linux and Windows CI passed for PR #10 head
+  `3fddc3a` in [run 47355523583](https://github.com/nexoradev1221/excel_csv_automation/actions/runs/47355523583).
+  The PR remains a draft pending the actual screenshot and browser download evidence.
+- A local server started successfully, but the available Computer Use service exposed no browser
+  surface, so it was stopped without capturing screenshots. The AppTest proves app logic and render
+  state; it does not replace the plan's actual screenshot and browser acceptance evidence.
+
+Next: review CI for `aab0da0`; when a browser surface is available, capture real upload/profile,
+results, and exceptions screens and verify both downloads before completing AT-01.
