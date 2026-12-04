@@ -130,3 +130,27 @@ its UI and acceptance evidence.
 
 Next: determine why local AppTest hangs (compare against CI behavior), then add a repeatable
 operator acceptance check and complete actual UI workflow evidence before claiming AT-01.
+
+## December 5, 2026 — profile switching and UI integration check
+
+- PR #10 was verified open as a draft. Its existing Linux and Windows CI checks both passed for
+  the preceding commit `fb6f5b8`.
+- Built a six-file Streamlit AppTest using the supplied profiles and independent sample dataset.
+  The first run exposed that changing a file's profile could leave stale sheet, encoding, format,
+  and column selections in widget state, disabling batch processing or producing file errors.
+- Profile changes now refresh all dependent controls from the selected profile. Source previews
+  render mixed-type cells as literal text, avoiding Arrow type-conversion errors for invalid/demo
+  values. Added an integration check for processing all six files, the expected `30 = 18 + 7 + 5`
+  reconciliation, grand total `159.53`, and both download controls.
+- Local checks passed: all 105 tests, Ruff lint, and Ruff formatting. The first whole-suite attempt
+  could not access the default system temp directory; rerunning with an isolated workspace temp
+  directory passed. The temp directory was removed afterward.
+- Commit [`aab0da0`](https://github.com/nexoradev1221/excel_csv_automation/commit/aab0da0) was pushed
+  to `feat/operator-ui`; updated PR #10 will rerun CI. No merge is requested while actual UI
+  screenshots and a browser-driven download check are still missing.
+- A local server started successfully, but the available Computer Use service exposed no browser
+  surface, so it was stopped without capturing screenshots. The AppTest proves app logic and render
+  state; it does not replace the plan's actual screenshot and browser acceptance evidence.
+
+Next: review CI for `aab0da0`; when a browser surface is available, capture real upload/profile,
+results, and exceptions screens and verify both downloads before completing AT-01.
