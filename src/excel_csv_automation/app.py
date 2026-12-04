@@ -90,6 +90,32 @@ def _profile_catalog():
     return catalog, labels
 
 
+def _apply_profile_to_widgets(input_index: int, catalog):
+    """Refresh per-file widget state when the operator changes its profile."""
+    selected = catalog[st.session_state[f"profile_{input_index}"]]
+    widget_values = {
+        f"sheet_{input_index}": selected.sheet_name,
+        f"date_format_{input_index}": selected.date_format,
+        f"decimal_separator_{input_index}": selected.decimal_separator,
+        f"quantity_places_{input_index}": selected.quantity_decimal_places,
+        f"price_places_{input_index}": selected.price_decimal_places,
+        f"delimiter_{input_index}": selected.csv_delimiter,
+        f"encoding_{input_index}": selected.csv_encoding,
+    }
+    widget_values.update(
+        {f"map_{input_index}_{field}": header for field, header in selected.column_map.items()}
+    )
+    for key, value in widget_values.items():
+        st.session_state[key] = value
+
+
+def _display_rows(rows):
+    """Render heterogeneous source cells as literal text in Streamlit previews."""
+    return [
+        {name: "" if value is None else str(value) for name, value in row.items()} for row in rows
+    ]
+
+
 def _sheet_names(data: bytes) -> tuple[str, ...]:
     book = load_workbook(BytesIO(data), read_only=True, data_only=False)
     try:
@@ -171,6 +197,8 @@ else:
             format_func=lambda key: profile_labels[key],
             index=default_index,
             key=f"profile_{input_index}",
+            on_change=_apply_profile_to_widgets,
+            args=(input_index, catalog),
         )
         selected = catalog[selector]
         sheet_name = selected.sheet_name
@@ -255,7 +283,7 @@ else:
             mapped_profile = prepared
         else:
             st.caption("Заголовки: " + " · ".join(imported.headers))
-            preview = [dict(row.values) for row in imported.preview(5)]
+            preview = _display_rows([row.values for row in imported.preview(5)])
             if preview:
                 st.dataframe(preview, hide_index=True, use_container_width=True)
             mapping = {}
@@ -281,7 +309,7 @@ else:
                 elif mapped.rows:
                     st.caption("Предварительный просмотр после сопоставления")
                     st.dataframe(
-                        [dict(row.values) for row in mapped.rows[:5]],
+                        _display_rows([row.values for row in mapped.rows[:5]]),
                         hide_index=True,
                         use_container_width=True,
                     )
