@@ -155,5 +155,19 @@ operator acceptance check and complete actual UI workflow evidence before claimi
   surface, so it was stopped without capturing screenshots. The AppTest proves app logic and render
   state; it does not replace the plan's actual screenshot and browser acceptance evidence.
 
-Next: review CI for `aab0da0`; when a browser surface is available, capture real upload/profile,
-results, and exceptions screens and verify both downloads before completing AT-01.
+Next: when a supported browser surface is available, capture real upload/profile, results, and
+exceptions screens and verify both downloads before completing AT-01.
+
+## December 10, 2026 — AT-01 browser evidence follow-up
+
+- Rechecked the clean `feat/operator-ui` branch at `9ae474d`. PR #10 remains open as a draft;
+  Linux and Windows CI passed for this head in run 47355904553.
+- Tried to verify the generated download payloads more deeply through local AppTest. The Windows
+  event-loop setup stalled before the app initialized, so the unverified trial assertions were
+  reverted; no product-code change was made or pushed in this session.
+- Actual browser screenshots and a browser-driven download remain outstanding. The available
+  Computer Use service reports no browser surface, so it cannot complete the remaining UI step.
+
+Next: enable or provide a supported browser surface for the local app, then capture the required
+screenshots and verify both report downloads. Keep PR #10 in draft until that acceptance evidence
+is complete.
