@@ -202,3 +202,20 @@ Use GitHub Flow: a stable `main`, short-lived task branches, pull requests, rele
 10. At session end, record completed tasks, checks, commit/PR links, blockers, and the next task in a progress log. Dates and commit counts must reflect real work. No fixed commit quota is required: maximize useful, reviewable progress.
 
 The initial schedule was published on `docs/implementation-schedule` in PR #1 and merged before implementation. Day 1 work uses `chore/project-foundation`; later branches and verification are recorded in progress.md.
+
+### Schedule extension amendment — November 30, 2026
+
+The original November 15–28 target window has elapsed with implementation still in progress. The user authorized a three-month extension on November 30. Continue the daily app task through February 28, 2027 (Asia/Vladivostok); this extension changes the delivery target, not the acceptance criteria. Complete the remaining work as soon as all exit criteria pass rather than adding work to fill the schedule. Ask the user before any action that needs separate authorization, and continue independent work while waiting.
+
+| Target window (Asia/Vladivostok) | Focus | Exit evidence |
+| --- | --- | --- |
+| Dec 1–7, 2026 | Reconcile the operator UI branch with the plan; establish reproducible UI and acceptance checks; update the open/pending PR state when GitHub access is available. | Clean branch state, UI test strategy recorded, checks and remote PR state verified. |
+| Dec 8–14 | Complete AT-01 workflow against all six synthetic files, including profile selection, processing, results, and both report downloads. | Recorded repeatable steps, expected counts/totals, and actual application screenshots. |
+| Dec 15–21 | Exercise empty, all-invalid, malformed-file, partial-batch, and repeat-processing behavior; fix demonstrated defects. | Regression tests for supported edge cases; row/file reconciliation still holds. |
+| Dec 22–Jan 4, 2027 | Verify clean installation, launcher/runtime behavior, and documentation on supported Windows/Linux CI environments. | Passing platform checks and accurate setup/usage instructions. |
+| Jan 5–18 | Close acceptance evidence gaps for AT-02, AT-03, and AT-04; review exports, provenance, and formula-safe text handling. | Independent oracle matches; acceptance evidence and remaining limits recorded. |
+| Jan 19–Feb 1 | Review usability, recoverable errors, sample profiles, and Russian/English wording; handle issues found by evidence. | Focused fixes and regression coverage, with no unsupported claims. |
+| Feb 2–15 | Complete handover material, actual screenshots, repository/data/security hygiene review, and a fresh-user run-through. | All final deliverables present; real user data and secrets absent. |
+| Feb 16–28 | Final acceptance and PR/CI review; resolve only verified blockers and prepare release notes. | All stated exit criteria pass before any release tag; otherwise publish a precise remaining-work report. |
+
+This is a target cadence, not a promise of unattended execution: daily runs depend on the app, computer, network, credentials, and sandbox being available. Report blockers and request any required approval in chat.
