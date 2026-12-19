@@ -171,3 +171,21 @@ exceptions screens and verify both downloads before completing AT-01.
 Next: enable or provide a supported browser surface for the local app, then capture the required
 screenshots and verify both report downloads. Keep PR #10 in draft until that acceptance evidence
 is complete.
+
+## December 20, 2026 — verify report download payloads
+
+- Confirmed `feat/operator-ui` was clean at `65ff945`; PR #10 remained open as a draft with both
+  platform checks green for that head.
+- Extended the six-file AppTest to inspect the exact report bytes passed to the UI download
+  controls. It now reopens the workbook and verifies its four sheets and row counts, checks the
+  exception CSV UTF-8 BOM and 12 records, and retains the expected `30 = 18 + 7 + 5` and `159.53`
+  reconciliation assertions.
+- The focused integration test passed locally; Ruff lint and formatting checks passed. A whole
+  local test-suite attempt stalled without output and was stopped, so no whole-suite pass is claimed
+  for this run. PR CI remains the full-suite check for the new commit.
+- Commit [`6f2f26d`](https://github.com/nexoradev1221/excel_csv_automation/commit/6f2f26d) adds the
+  payload assertions. Actual screenshots and a browser-driven download are still outstanding; the
+  current Computer Use inventory returns no browser surface.
+
+Next: push this test commit with the progress update, review both PR CI jobs, and complete the live
+browser evidence when a supported browser surface is available.
