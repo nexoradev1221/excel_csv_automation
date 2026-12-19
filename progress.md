@@ -182,10 +182,12 @@ is complete.
   reconciliation assertions.
 - The focused integration test passed locally; Ruff lint and formatting checks passed. A whole
   local test-suite attempt stalled without output and was stopped, so no whole-suite pass is claimed
-  for this run. PR CI remains the full-suite check for the new commit.
+  for this run. PR CI is the full-suite check for the new commit.
 - Commit [`6f2f26d`](https://github.com/nexoradev1221/excel_csv_automation/commit/6f2f26d) adds the
   payload assertions. Actual screenshots and a browser-driven download are still outstanding; the
   current Computer Use inventory returns no browser surface.
+- Both Linux and Windows PR CI jobs passed for head `2491bb1` in
+  [run 50502665381](https://github.com/nexoradev1221/excel_csv_automation/actions/runs/50502665381).
 
 Next: push this test commit with the progress update, review both PR CI jobs, and complete the live
 browser evidence when a supported browser surface is available.
