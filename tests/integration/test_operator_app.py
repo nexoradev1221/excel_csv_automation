@@ -1,7 +1,10 @@
 """Exercise the six-file Streamlit operator flow with the bundled sample profiles."""
 
+import csv
+from io import BytesIO, StringIO
 from pathlib import Path
 
+from openpyxl import load_workbook
 from streamlit.testing.v1 import AppTest
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -54,6 +57,20 @@ def test_six_file_operator_workflow_produces_reconciled_downloads():
     assert metrics["Отклонено"] == "7"
     assert metrics["Дубли"] == "5"
     assert metrics["Итого по принятым строкам"] == "159.53"
+
+    report_bytes = app.session_state["report_xlsx"]
+    exceptions_bytes = app.session_state["exceptions_csv"]
+    assert isinstance(report_bytes, bytes) and report_bytes.startswith(b"PK")
+    assert isinstance(exceptions_bytes, bytes) and exceptions_bytes.startswith(b"\xef\xbb\xbf")
+    workbook = load_workbook(BytesIO(report_bytes), read_only=True, data_only=True)
+    try:
+        assert workbook.sheetnames == ["Cleaned_Data", "Summary", "Exceptions", "Run_Info"]
+        assert workbook["Cleaned_Data"].max_row == 19
+        assert workbook["Exceptions"].max_row == 13
+    finally:
+        workbook.close()
+    exception_rows = list(csv.reader(StringIO(exceptions_bytes.decode("utf-8-sig"))))
+    assert len(exception_rows) == 13
 
     download_labels = {button.label for button in app.get("download_button")}
     assert download_labels == {
